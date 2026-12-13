@@ -1,11 +1,10 @@
-
 import os
 import json
 import logging
 from pathlib import Path
 
 from dotenv import load_dotenv
-from openai import OpenAI
+from openai import OpenAI, OpenAIError
 
 from src.book_tools import (
     VALID_LANGUAGES,
@@ -15,33 +14,32 @@ from src.book_tools import (
 )
 
 
-# Logging configuration
-LOG_DIR = Path(__file__).resolve().parent.parent / "reports"
-LOG_DIR.mkdir(exist_ok=True)
+PROJECT_DIR = Path(__file__).resolve().parent.parent
+REPORTS_DIR = PROJECT_DIR / "reports"
+REPORTS_DIR.mkdir(exist_ok=True)
 
-LOG_FILE = LOG_DIR / "agent.log"
+MAX_TOOL_CALLS = 5
 
-logging.basicConfig(
-    filename=str(LOG_FILE),
-    level=logging.INFO,
-    format="%(asctime)s - %(levelname)s - %(message)s",
-    encoding="utf-8"
-)
+logger = logging.getLogger("bookmatch_agent")
+logger.setLevel(logging.INFO)
 
-logger = logging.getLogger(__name__)
+if not logger.handlers:
+    handler = logging.FileHandler(
+        REPORTS_DIR / "agent.log",
+        encoding="utf-8"
+    )
+    handler.setFormatter(logging.Formatter(
+        "%(asctime)s - %(levelname)s - %(message)s"
+    ))
+    logger.addHandler(handler)
 
 
-# Available tools for the AI agent
 TOOLS = [
     {
         "type": "function",
         "function": {
             "name": "search_books",
-            "description": (
-                "Search books by language, genre or keywords. "
-                "Use only filters provided by the user. "
-                "Do not invent unnecessary search keywords."
-            ),
+            "description": "Search books by language, genre or keywords.",
             "parameters": {
                 "type": "object",
                 "properties": {
@@ -54,8 +52,7 @@ TOOLS = [
                         "enum": VALID_GENRES
                     },
                     "query": {
-                        "type": "string",
-                        "description": "Optional search keyword."
+                        "type": "string"
                     }
                 },
                 "required": [],
@@ -67,13 +64,12 @@ TOOLS = [
         "type": "function",
         "function": {
             "name": "get_book_details",
-            "description": "Get detailed information about a book using its ID.",
+            "description": "Get book details using its ID.",
             "parameters": {
                 "type": "object",
                 "properties": {
                     "book_id": {
-                        "type": "integer",
-                        "description": "The ID of the book."
+                        "type": "integer"
                     }
                 },
                 "required": ["book_id"],
@@ -84,128 +80,158 @@ TOOLS = [
 ]
 
 
-# Execute the selected tool
 def execute_tool(tool_name, arguments):
-
     logger.info("Executing tool: %s", tool_name)
 
-    if tool_name == "search_books":
-        return search_books(**arguments)
+    if not isinstance(arguments, dict):
+        return {"error": "Tool arguments must be an object."}
 
-    elif tool_name == "get_book_details":
-        return get_book_details(**arguments)
+    try:
+        if tool_name == "search_books":
+            allowed_keys = {"language", "genre", "query"}
 
-    else:
-        raise ValueError(f"Unknown tool: {tool_name}")
+            if not set(arguments).issubset(allowed_keys):
+                return {"error": "Invalid search arguments."}
+
+            result = search_books(**arguments)
+            logger.info("search_books completed")
+            return result
+
+        elif tool_name == "get_book_details":
+            if set(arguments) != {"book_id"}:
+                return {"error": "A valid book_id is required."}
+
+            result = get_book_details(arguments["book_id"])
+
+            if result is None:
+                return {"error": "Book not found."}
+
+            logger.info("get_book_details completed")
+            return result
+
+        else:
+            return {"error": "Unknown tool requested."}
+
+    except (ValueError, TypeError, KeyError) as error:
+        logger.warning("Tool validation error: %s", error)
+        return {"error": str(error)}
+
+    except Exception:
+        logger.exception("Unexpected tool execution error")
+        return {"error": "Tool execution failed."}
 
 
-# Main AI agent
 def ask_agent(user_message):
 
-    logger.info("User request: %s", user_message)
+    if not isinstance(user_message, str) or not user_message.strip():
+        raise ValueError("User message cannot be empty.")
 
-    # Load API key
-    env_path = Path(__file__).resolve().parent.parent / ".env"
-    load_dotenv(env_path)
-
+    load_dotenv(PROJECT_DIR / ".env")
     api_key = os.getenv("OPENROUTER_API_KEY")
 
     if not api_key:
-        logger.error("API key not found")
-        raise ValueError("API key not found.")
+        raise ValueError("API key not found. Check your .env file.")
 
-    # Create OpenRouter client
     client = OpenAI(
         base_url="https://openrouter.ai/api/v1",
-        api_key=api_key
+        api_key=api_key,
+        timeout=30.0
     )
 
-    # Conversation messages
     messages = [
         {
             "role": "system",
             "content": (
-                "You are BookMatch AI, a helpful book recommendation assistant. "
-                "Use available tools when the user asks to search for books "
-                "or retrieve book details. "
-                "Use only filters provided by the user. "
-                "Do not invent query keywords when language and genre "
-                "are sufficient for the search. "
-                "After receiving tool results, answer in normal text. "
-                "Recommend suitable books and explain why they match."
+                "You are BookMatch AI, a helpful book recommendation "
+                "assistant. Use available tools when appropriate. "
+                "Base book information on tool results. "
+                "Do not invent books or catalog information. "
+                "Explain tool errors clearly."
             )
         },
         {
             "role": "user",
-            "content": user_message
+            "content": user_message.strip()
         }
     ]
 
-    # First API call: AI selects a tool
-    response = client.chat.completions.create(
-        model="openrouter/free",
-        messages=messages,
-        tools=TOOLS,
-        tool_choice="auto"
-    )
+    try:
+        response = client.chat.completions.create(
+            model="openrouter/free",
+            messages=messages,
+            tools=TOOLS,
+            tool_choice="auto"
+        )
 
-    assistant_message = response.choices[0].message
+        if not response.choices:
+            raise RuntimeError("AI returned an empty response.")
 
-    # Save AI response
-    messages.append(assistant_message)
+        assistant_message = response.choices[0].message
 
-    # Execute selected tools
-    if assistant_message.tool_calls:
+        if not assistant_message.tool_calls:
+            logger.info("AI responded without using a tool")
+            return assistant_message
 
-        for tool_call in assistant_message.tool_calls:
+        messages.append(
+            assistant_message.model_dump(exclude_none=True)
+        )
 
-            tool_name = tool_call.function.name
+        for index, tool_call in enumerate(assistant_message.tool_calls):
 
-            try:
-                arguments = json.loads(
-                    tool_call.function.arguments
-                )
-
-                logger.info("Tool called: %s", tool_name)
-                logger.info("Arguments: %s", arguments)
-
-                result = execute_tool(
-                    tool_name,
-                    arguments
-                )
-
-                logger.info("Tool result: %s", result)
-
-            except (ValueError, TypeError) as error:
-
-                result = {
-                    "error": str(error)
+            if index >= MAX_TOOL_CALLS:
+                tool_result = {
+                    "error": "Tool execution limit reached."
                 }
+            else:
+                try:
+                    arguments = json.loads(
+                        tool_call.function.arguments
+                    )
 
-                logger.exception("Tool execution failed")
+                    tool_result = execute_tool(
+                        tool_call.function.name,
+                        arguments
+                    )
 
-            # Return tool result to the AI
+                except (json.JSONDecodeError, TypeError):
+                    tool_result = {
+                        "error": "Invalid tool arguments."
+                    }
+
             messages.append({
                 "role": "tool",
                 "tool_call_id": tool_call.id,
                 "content": json.dumps(
-                    result,
+                    tool_result,
                     ensure_ascii=False
                 )
             })
 
-        # Second API call: AI generates final answer
         final_response = client.chat.completions.create(
             model="openrouter/free",
             messages=messages,
+            tools=TOOLS,
             tool_choice="none"
         )
 
-        logger.info("Final AI response generated")
+        if not final_response.choices:
+            raise RuntimeError("AI returned an empty final response.")
 
+        logger.info("AI generated final response")
         return final_response.choices[0].message
 
-    logger.info("No tool call was made")
+    except OpenAIError as error:
+        logger.exception("OpenRouter API error")
+        raise RuntimeError(
+            "AI service is temporarily unavailable. "
+            "Check your API connection and try again."
+        ) from error
 
-    # Return normal response if no tool was selected
-    return assistant_message
+    except RuntimeError:
+        raise
+
+    except Exception as error:
+        logger.exception("Unexpected agent error")
+        raise RuntimeError(
+            "An unexpected error occurred in BookMatch AI."
+        ) from error
