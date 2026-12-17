@@ -113,3 +113,30 @@ def test_ask_agent_missing_api_key(monkeypatch):
 
     with pytest.raises(ValueError, match="API key not found"):
         ask_agent("Hello")
+
+
+# Test 14: Handle OpenRouter API errors
+def test_ask_agent_api_error(monkeypatch):
+    from types import SimpleNamespace
+
+    class FakeAPIError(Exception):
+        pass
+
+    def fake_create(**kwargs):
+        raise FakeAPIError("API connection failed")
+
+    fake_client = SimpleNamespace(
+        chat=SimpleNamespace(
+            completions=SimpleNamespace(create=fake_create)
+        )
+    )
+
+    monkeypatch.setattr("src.agent.os.getenv", lambda key: "test-api-key")
+    monkeypatch.setattr("src.agent.OpenAI", lambda **kwargs: fake_client)
+    monkeypatch.setattr("src.agent.OpenAIError", FakeAPIError)
+
+    with pytest.raises(
+        RuntimeError,
+        match="AI service is temporarily unavailable"
+    ):
+        ask_agent("Recommend a book")
