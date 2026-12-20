@@ -57,7 +57,13 @@ TOOLS = [
             "description": (
                 "Search for books by language, genre, "
                 "or keywords such as title, author, "
-                "description, and topics."
+                "description, and topics. "
+                "If the user asks what books are available, "
+                "call this tool without filters. "
+                "For self-development searches, use the "
+                "genre Psychology & Self-development. "
+                "Understand equivalent search terms in "
+                "Kazakh, Russian, and English."
             ),
             "parameters": {
                 "type": "object",
@@ -71,14 +77,14 @@ TOOLS = [
                     },
                     "genre": {
                         "type": "string",
-                        "description": (
-                            "Book genre."
-                        )
+                        "description": "Book genre."
                     },
                     "query": {
                         "type": "string",
                         "description": (
-                            "Keywords to search for."
+                            "Keywords to search for in "
+                            "book titles, authors, "
+                            "descriptions, and topics."
                         )
                     }
                 },
@@ -245,32 +251,58 @@ def ask_agent(user_message):
         {
             "role": "system",
             "content": (
-                "You are BookMatch AI, a helpful book "
-                "recommendation assistant. "
+                "You are BookMatch AI, a helpful multilingual "
+                "book recommendation assistant. "
 
-                "Use available tools when appropriate. "
+                "You support Kazakh, Russian, and English. "
 
-                "For book searches, use search_books. "
+                "Always respond in the same language as the user. "
 
-                "For specific book IDs, use "
-                "get_book_details. "
+                "IMPORTANT SEARCH RULES: "
 
-                "Base book information only on actual "
-                "tool results. "
+                "1. Use search_books for book searches. "
 
-                "Never invent books or catalog information. "
+                "2. When the user asks what books are available, "
+                "such as 'What books do you have?' or "
+                "'Қандай кітаптар бар?', call search_books "
+                "without filters. Do not search for words like "
+                "'bestseller' unless explicitly requested. "
 
-                "If a search returns no results, clearly "
-                "explain that no matching books were found. "
+                "3. When the user asks about a topic, search "
+                "using relevant keywords and the appropriate genre. "
 
-                "If a tool returns an error, explain it "
+                "4. For Kazakh queries, understand these topics: "
+                "'адамгершілік', 'мейірімділік', 'тәрбие', "
+                "'рухани даму', and 'мінез'. "
+
+                "5. For self-development queries, consider "
+                "self-development, self-help, personal growth, "
+                "habits, and productivity. "
+
+                "6. If the first search returns no results, "
+                "you may try another relevant search if you "
+                "can include it in the current tool request. "
+                "Do not claim that books were found unless "
+                "the tool actually returned them. "
+
+                "7. Base all book recommendations only on "
+                "actual tool results. Never invent books. "
+
+                "8. For a specific book ID, use get_book_details. "
+
+                "9. For general questions that do not need "
+                "catalog information, answer without tools. "
+
+                "10. When the user asks for recommendations "
+                "without specifying preferences, ask a short "
+                "clarifying question instead of searching "
+                "for an invented keyword. "
+
+                "11. If a tool returns an error, explain it "
                 "clearly to the user. "
 
-                "If the user asks a general question that "
-                "does not require book catalog data, "
-                "answer without using tools. "
-
-                "Respond in the same language as the user."
+                "12. If a search returns no results, explain "
+                "that no matching books were found. "
             )
         },
         {
