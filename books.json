@@ -59,5 +59,245 @@
     "description": "Practical strategies for building good habits and breaking bad ones.",
     "topics": ["habits", "discipline", "productivity"],
     "difficulty": "Easy"
+  },
+  {
+    "id": 7,
+    "title": "Кемел адам",
+    "author": "Қайрат Жолдыбайұлы",
+    "language": "Kazakh",
+    "genre": "Psychology & Self-development",
+    "description": "Адамның рухани дамуы, өзін тәрбиелеуі, мінез-құлқын жетілдіруі және кемелдікке ұмтылуы туралы кітап.",
+    "topics": ["self-development", "spirituality", "character", "personal growth"],
+    "difficulty": "Medium"
+  },
+  {
+    "id": 8,
+    "title": "Абай жолы",
+    "author": "Мұхтар Әуезов",
+    "language": "Kazakh",
+    "genre": "Fiction",
+    "description": "Абайдың өмірі, қазақ халқының тұрмысы мен мәдениеті туралы эпопея.",
+    "topics": ["history", "culture", "literature"],
+    "difficulty": "Hard"
+  },
+  {
+    "id": 9,
+    "title": "Көшпенділер",
+    "author": "Ілияс Есенберлин",
+    "language": "Kazakh",
+    "genre": "Adventure & Fantasy",
+    "description": "Қазақ хандығының құрылуы мен тарихи оқиғаларын баяндайтын шығарма.",
+    "topics": ["history", "kazakh culture", "adventure"],
+    "difficulty": "Medium"
+  },
+  {
+    "id": 10,
+    "title": "Ақбілек",
+    "author": "Жүсіпбек Аймауытов",
+    "language": "Kazakh",
+    "genre": "Fiction",
+    "description": "Қазақ қызының тағдыры, қоғам және адам өміріндегі өзгерістер туралы роман.",
+    "topics": ["society", "women", "life"],
+    "difficulty": "Medium"
+  },
+  {
+    "id": 11,
+    "title": "Бақытсыз Жамал",
+    "author": "Міржақып Дулатұлы",
+    "language": "Kazakh",
+    "genre": "Fiction",
+    "description": "Қазақ қоғамындағы әйел тағдыры мен әлеуметтік мәселелерді қозғайтын роман.",
+    "topics": ["society", "love", "women"],
+    "difficulty": "Medium"
+  },
+  {
+    "id": 12,
+    "title": "Менің атым Қожа",
+    "author": "Бердібек Соқпақбаев",
+    "language": "Kazakh",
+    "genre": "Fiction",
+    "description": "Қожа есімді баланың қызықты оқиғалары мен балалық шағы туралы шығарма.",
+    "topics": ["childhood", "friendship", "humor"],
+    "difficulty": "Easy"
+  },
+  {
+    "id": 13,
+    "title": "Сенімділік күші",
+    "author": "Brian Tracy",
+    "language": "Kazakh",
+    "genre": "Psychology & Self-development",
+    "description": "Өзіңе сену, мақсат қою және жеке дамуды жақсарту туралы кітап.",
+    "topics": ["confidence", "goals", "success"],
+    "difficulty": "Easy"
+  },
+  {
+    "id": 14,
+    "title": "Атомные привычки",
+    "author": "Джеймс Клир",
+    "language": "Russian",
+    "genre": "Psychology & Self-development",
+    "description": "Практическое руководство по формированию полезных привычек и отказу от вредных.",
+    "topics": ["habits", "discipline", "productivity"],
+    "difficulty": "Easy"
+  },
+  {
+    "id": 15,
+    "title": "Думай и богатей",
+    "author": "Наполеон Хилл",
+    "language": "Russian",
+    "genre": "Psychology & Self-development",
+    "description": "Книга о постановке целей, мышлении и принципах достижения успеха.",
+    "topics": ["success", "motivation", "goals"],
+    "difficulty": "Medium"
+  },
+  {
+    "id": 16,
+    "title": "Маленький принц",
+    "author": "Антуан де Сент-Экзюпери",
+    "language": "Russian",
+    "genre": "Fiction",
+    "description": "Философская история о дружбе, любви и важных жизненных ценностях.",
+    "topics": ["friendship", "love", "life"],
+    "difficulty": "Easy"
+  },
+  {
+    "id": 17,
+    "title": "Преступление и наказание",
+    "author": "Фёдор Достоевский",
+    "language": "Russian",
+    "genre": "Mystery & Detective",
+    "description": "Роман о преступлении, совести, моральном выборе и психологических переживаниях.",
+    "topics": ["crime", "psychology", "morality"],
+    "difficulty": "Hard"
+  },
+  {
+    "id": 18,
+    "title": "Мастер и Маргарита",
+    "author": "Михаил Булгаков",
+    "language": "Russian",
+    "genre": "Adventure & Fantasy",
+    "description": "Фантастический роман о любви, добре, зле и необычных событиях в Москве.",
+    "topics": ["fantasy", "love", "good and evil"],
+    "difficulty": "Hard"
+  },
+  {
+    "id": 19,
+    "title": "Тонкое искусство пофигизма",
+    "author": "Марк Мэнсон",
+    "language": "Russian",
+    "genre": "Psychology & Self-development",
+    "description": "Книга о выборе приоритетов, принятии трудностей и осознанной жизни.",
+    "topics": ["priorities", "mindset", "life"],
+    "difficulty": "Easy"
+  },
+  {
+    "id": 20,
+    "title": "Шерлок Холмс: Собака Баскервилей",
+    "author": "Артур Конан Дойл",
+    "language": "Russian",
+    "genre": "Mystery & Detective",
+    "description": "Детективная история о расследовании загадочного происшествия.",
+    "topics": ["detective", "mystery", "investigation"],
+    "difficulty": "Medium"
+  },
+  {
+    "id": 21,
+    "title": "Гарри Поттер и философский камень",
+    "author": "Джоан Роулинг",
+    "language": "Russian",
+    "genre": "Adventure & Fantasy",
+    "description": "История мальчика, который узнаёт о волшебном мире и поступает в Хогвартс.",
+    "topics": ["magic", "friendship", "adventure"],
+    "difficulty": "Easy"
+  },
+  {
+    "id": 22,
+    "title": "Богатый папа, бедный папа",
+    "author": "Роберт Кийосаки",
+    "language": "Russian",
+    "genre": "Psychology & Self-development",
+    "description": "Книга о финансовом мышлении, личных финансах и отношении к деньгам.",
+    "topics": ["finance", "money", "mindset"],
+    "difficulty": "Easy"
+  },
+  {
+    "id": 23,
+    "title": "The Great Gatsby",
+    "author": "F. Scott Fitzgerald",
+    "language": "English",
+    "genre": "Fiction",
+    "description": "A novel about wealth, love, ambition and the American Dream.",
+    "topics": ["love", "wealth", "ambition"],
+    "difficulty": "Medium"
+  },
+  {
+    "id": 24,
+    "title": "Harry Potter and the Philosopher's Stone",
+    "author": "J. K. Rowling",
+    "language": "English",
+    "genre": "Adventure & Fantasy",
+    "description": "A young boy discovers that he is a wizard and begins his magical journey at Hogwarts.",
+    "topics": ["magic", "friendship", "adventure"],
+    "difficulty": "Easy"
+  },
+  {
+    "id": 25,
+    "title": "The Hobbit",
+    "author": "J. R. R. Tolkien",
+    "language": "English",
+    "genre": "Adventure & Fantasy",
+    "description": "Bilbo Baggins joins a dangerous adventure to help a group of dwarves reclaim their home.",
+    "topics": ["adventure", "fantasy", "courage"],
+    "difficulty": "Medium"
+  },
+  {
+    "id": 26,
+    "title": "The Girl with the Dragon Tattoo",
+    "author": "Stieg Larsson",
+    "language": "English",
+    "genre": "Mystery & Detective",
+    "description": "A journalist and a skilled hacker investigate a mysterious disappearance.",
+    "topics": ["mystery", "crime", "investigation"],
+    "difficulty": "Hard"
+  },
+  {
+    "id": 27,
+    "title": "The 7 Habits of Highly Effective People",
+    "author": "Stephen R. Covey",
+    "language": "English",
+    "genre": "Psychology & Self-development",
+    "description": "A guide to personal effectiveness, leadership and building meaningful habits.",
+    "topics": ["habits", "leadership", "productivity"],
+    "difficulty": "Medium"
+  },
+  {
+    "id": 28,
+    "title": "Pride and Prejudice",
+    "author": "Jane Austen",
+    "language": "English",
+    "genre": "Fiction",
+    "description": "A classic novel about love, social class, family and personal growth.",
+    "topics": ["love", "family", "society"],
+    "difficulty": "Medium"
+  },
+  {
+    "id": 29,
+    "title": "The Silent Patient",
+    "author": "Alex Michaelides",
+    "language": "English",
+    "genre": "Mystery & Detective",
+    "description": "A psychological thriller about a woman who stops speaking after a shocking event.",
+    "topics": ["psychology", "mystery", "crime"],
+    "difficulty": "Medium"
+  },
+  {
+    "id": 30,
+    "title": "The Power of Now",
+    "author": "Eckhart Tolle",
+    "language": "English",
+    "genre": "Psychology & Self-development",
+    "description": "A book about mindfulness, awareness and living in the present moment.",
+    "topics": ["mindfulness", "awareness", "personal growth"],
+    "difficulty": "Medium"
   }
 ]

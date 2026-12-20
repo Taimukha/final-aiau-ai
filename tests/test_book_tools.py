@@ -7,14 +7,14 @@ from src.book_tools import load_books, search_books, get_book_details
 # Test 1: Check if books are loaded
 def test_load_books():
     books = load_books()
-    assert len(books) > 0
+    assert len(books) == 30
 
 
 # Test 2: Search books by language
 def test_search_books_by_language():
     results = search_books(language="English")
 
-    assert len(results) == 2
+    assert len(results) == 10
     assert all(book["language"] == "English" for book in results)
 
 
@@ -22,7 +22,11 @@ def test_search_books_by_language():
 def test_search_books_by_genre():
     results = search_books(genre="Psychology & Self-development")
 
-    assert len(results) == 3
+    assert len(results) == 11
+    assert all(
+        book["genre"] == "Psychology & Self-development"
+        for book in results
+    )
 
 
 # Test 4: Get book details by ID
